@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🤖 AI 에이전트 분양 — DEMO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+</head>
+<body>
+  <div id="demo-ribbon">DEMO · 데모 버전 · 결제/메신저 연동/봇 동작은 시뮬레이션입니다</div>
+
+  <!-- 로그인 -->
+  <div id="login-screen" class="login-wrap">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-logo">🤖</div>
+        <div>
+          <h1>NOVA AGENTS <span class="demo-tag">DEMO</span></h1>
+          <p>AI 에이전트 분양 · 운영 플랫폼</p>
+        </div>
+      </div>
+      <div class="role-tabs">
+        <button class="role-tab active" data-role="admin">🛡️ 관리자</button>
+        <button class="role-tab" data-role="user">👤 분양 유저</button>
+      </div>
+      <form id="login-form">
+        <label>아이디</label>
+        <input type="text" id="login-id" autocomplete="off" placeholder="admin / user1" />
+        <label>비밀번호</label>
+        <input type="password" id="login-pw" placeholder="demo" />
+        <button type="submit" class="btn-primary btn-block">로그인</button>
+      </form>
+      <div class="login-hint">
+        <strong>데모 계정</strong><br />
+        관리자: <code>admin / demo</code><br />
+        유저: <code>user1 / demo</code> · <code>user2 / demo</code> · <code>user3 / demo</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- 메인 -->
+  <div id="app" class="hidden">
+    <aside class="sidebar">
+      <div class="side-brand">🤖 NOVA AGENTS<span class="demo-tag">DEMO</span></div>
+      <nav id="nav"></nav>
+      <div class="side-foot">
+        <div id="side-user"></div>
+        <button id="logout" class="btn-ghost btn-sm">로그아웃</button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">대시보드</h2>
+          <p id="page-sub" class="muted"></p>
+        </div>
+        <div class="topbar-right">
+          <div class="net-pill" id="net-pill">● 실시간</div>
+          <div class="clock" id="clock"></div>
+        </div>
+      </header>
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
